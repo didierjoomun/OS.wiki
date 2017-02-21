@@ -64,19 +64,16 @@ xxd boot
 
 ```
 
-We can now bot our computer with qemu using the file boot as our disk : 
+We can now bot our computer with QEMU using the file boot as our disk : 
 
 qemu-system-i386 -curses -hda boot
 
 ```
 SeaBIOS (version 1.9.1-5.el7_3.1)
 
+iPXE (http://ipxe.org) 00:03.0 C980 PCI2.10 PnP PMM+07F97830+07EF7830 C980
 
-                            iPXE (http://ipxe.org) 00:03.0 C980 PCI2.10 PnP PMM+07F97830+07EF7830 C980
-
-
-
-                            Booting from Hard Disk...
+Booting from Hard Disk...
 
 ```
 
