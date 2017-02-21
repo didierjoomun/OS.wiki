@@ -27,8 +27,8 @@ nasm boot.asm
 ```
 
 Once assembled, we can have a look at the output file called boot using a HEX viewer : 
-xxd boot
 ```
+$ xxd boot
 0000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
 0000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
 0000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
@@ -66,9 +66,8 @@ xxd boot
 
 We can now bot our computer with QEMU using the file boot as our disk : 
 
-qemu-system-i386 -curses -hda boot
-
 ```
+$ qemu-system-i386 -curses -hda boot
 SeaBIOS (version 1.9.1-5.el7_3.1)
 
 iPXE (http://ipxe.org) 00:03.0 C980 PCI2.10 PnP PMM+07F97830+07EF7830 C980
