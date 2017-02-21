@@ -77,3 +77,39 @@ Booting from Hard Disk...
 ```
 
 We can see that QEMU detects the hard disk as bootable but nothing happens as there is useful code in the MBR.
+
+## Calling BIOS functions
+
+Now, as we have our bootable disk, we can start putting some code in the MBR. 
+
+We will start by printing a simple character on the screen.
+
+```
+$ cat boot.asm
+    BITS 16
+
+start:
+    mov ah,0x0e             ; Print a character
+    mov al,'D'              ;
+    int 0x10                ; print call
+loop:
+    jmp loop
+
+print_str:
+    times 510-($-$$) db 0   ; Pad code with zero
+    dw  0xAA55              ; Boot signature
+```
+
+Running QEMU again will give the following output : 
+
+```
+ SeaBIOS (version 1.9.1-5.el7_3.1)
+
+iPXE (http://ipxe.org) 00:03.0 C980 PCI2.10 PnP PMM+07F97830+07EF7830 C980
+
+Booting from Hard Disk...
+D
+
+```
+
+As we can see, the have a character 'D' printed on QEMU !
